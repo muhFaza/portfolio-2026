@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# muhfaza.my.id
 
-## Getting Started
+Personal portfolio for Muhammad Faza. Next.js 16 (App Router) · TypeScript · Tailwind v4.
 
-First, run the development server:
+## Develop
+
+Requires Node 20 (see `.nvmrc`) and pnpm 10+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm build      # production build
+pnpm start      # serve the build at http://localhost:3000
+pnpm lint       # eslint
+pnpm lint:fix   # eslint --fix + prettier --write
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`pnpm dev` is available but not the primary verification path — use `pnpm build` + `pnpm start` for testing.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/` — App Router routes, layout, global CSS.
+- `src/components/` — shared primitives (Container, Heading, Link, MonoLabel, etc.).
+- `src/content/work/` — MDX case studies (added in Phase 4).
+- `src/lib/` — typed data (projects, case-study loader, site constants).
 
-## Learn More
+## Design tokens
 
-To learn more about Next.js, take a look at the following resources:
+Defined as CSS custom properties on `:root` in `src/app/globals.css` and exposed to Tailwind via `@theme inline`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `--color-background`, `--color-foreground`, `--color-muted`, `--color-rule`
+- `--color-accent` — Persimmon `#E85D3C`
+- `--font-display` (Fraunces), `--font-sans` (Inter), `--font-mono` (JetBrains Mono) — loaded via `next/font`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Dark mode: system preference + manual `data-theme` override persisted in `localStorage`. A no-flash init script runs in `<head>` before paint.
 
-## Deploy on Vercel
+## Deploy — TODO (Phase 7)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Connect the GitHub repo in Vercel.
+- Set the production domain to `muhfaza.my.id`.
+- Configure DNS: `CNAME` @ → `cname.vercel-dns.com`.
+- Set environment variables in Vercel (none required for v1).
+- Add Plausible analytics domain: `muhfaza.my.id`.
+- Drop the CV PDF into `public/cv-muhammad-faza.pdf`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Source documents
+
+- `faza-portfolio-claude-code-prompt.md` — design, structure, content spec (authoritative).
+- `CV2026_Muhammad_Faza.md` — facts and dates (authoritative for data).
